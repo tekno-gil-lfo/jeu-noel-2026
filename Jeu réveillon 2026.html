@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jeu réveillon 2026</title>
+<meta name="claude:search" content="Jeu de questions et de petites énigmes en français pour une soirée de réveillon, dans l'esprit d'un quiz de culture générale. Deux équipes choisissent une catégorie parmi huit boules de Noël, puis un numéro, révèlent la réponse et marquent des points. Fond vert sapin, boules colorées.">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c3a2c;--deep:#072a1f;--ink:#fff6ea;--red:#e2263c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.q{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:48px;border-radius:14px;font-weight:800}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+main{max-width:1000px;margin:auto;padding:24px 16px 40px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main,#play{position:relative;z-index:1}
+#deco{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#deco>svg{position:absolute;left:0;bottom:0;width:100%;height:68vh}
+#deco i{position:absolute;top:-20px;border-radius:50%;background:#fff;animation:f linear infinite}
+@keyframes f{to{transform:translate(40px,105vh)}}
+.holly{width:84px;height:62px;flex:none}
+.ttl{display:flex;align-items:center;justify-content:center;gap:10px}
+.card>.holly{position:absolute;right:-6px;top:-26px}
+@media(max-width:520px){.ttl .holly{width:54px;height:42px}#home h1{font-size:34px!important}}
+@media(prefers-reduced-motion:reduce){#deco i{top:var(--t)}}
+</style></head><body>
+<div id="deco" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="holly" viewBox="0 0 120 88"><g id="lf"><path d="M58 50Q48 44 46 32Q38 36 32 26Q26 30 20 18Q12 20 4 8Q6 24 10 28Q6 36 16 40Q14 50 28 50Q30 60 42 56Q48 62 58 50Z" fill="#1f8a4c"/><path d="M58 50Q48 62 42 56Q30 60 28 50Q14 50 16 40Q6 36 10 28L4 8Z" fill="#14693a"/></g><use href="#lf" transform="matrix(-1 0 0 1 120 0)"/><circle cx="60" cy="46" r="11" fill="#e2263c"/><circle cx="49" cy="61" r="11" fill="#c5162e"/><circle cx="70" cy="62" r="11" fill="#e2263c"/><circle cx="57" cy="42" r="3" fill="#fff"/><circle cx="46" cy="57" r="3" fill="#fff"/><circle cx="67" cy="58" r="3" fill="#fff"/></symbol></svg>
+<style>
+#home header{text-align:center}
+#home h1{font-size:clamp(36px,9vw,60px)}
+#home header p{margin:8px auto 18px;max-width:34em}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:auto}
+.team{background:#a01228;border-radius:18px;padding:12px;text-align:center;border:3px solid transparent}
+.team:nth-child(2){background:#0c5a40}.sc{display:flex;align-items:center;justify-content:space-between;margin-top:6px}.sc button{width:46px;min-height:46px;border-radius:50%;background:#fff6ea;color:#22130f;font-size:24px;line-height:1;padding:0;flex:none}.sc button:disabled{opacity:.35}
+.team.on{border-color:var(--ink)}
+.team input{width:100%;min-height:44px;background:none;border:0;border-bottom:1px dashed #ffffff80;text-align:center;font-weight:800}
+.team b{display:block;font:400 52px/1.15 "Yeseva One",Georgia,serif}
+.team small{font-size:14px;display:block;min-height:1.5em}
+#state{text-align:center;background:var(--deep);width:fit-content;max-width:100%;padding:4px 16px;border-radius:20px;margin:14px auto 0;font-weight:600}
+#tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;max-width:820px;margin:18px auto 0;border-top:5px solid #2f7d55}
+.b{background:none;padding:0;display:flex;flex-direction:column;align-items:center;border-radius:20px;transform-origin:top;transition:transform .25s}
+.b:hover{transform:rotate(3deg)}
+.b i{width:2px;height:22px;background:#d9c9a8}
+.b:nth-child(even) i{height:44px}
+.b u{width:26px;height:13px;background:#d9c9a8;border-radius:5px 5px 0 0}
+.b span{width:min(100%,176px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;padding:12px;line-height:1.15;font-size:18px;position:relative;overflow:hidden;box-shadow:inset -14px -16px 0 #0000002b,0 10px 0 -2px #00000030}
+.b span::before{content:"";position:absolute;left:20%;top:13%;width:24%;height:13%;border-radius:50%;background:#ffffff8c;transform:rotate(-32deg)}
+.b small{background:var(--deep);padding:2px 12px;border-radius:20px;font-weight:600;font-size:14px;margin-top:6px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:34px}
+.foot button{background:var(--deep);padding:0 18px}
+.foot button:disabled{opacity:.45}
+@media(min-width:680px){#tree{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<main id="home">
+<header><div class="ttl"><svg class="holly" aria-hidden="true"><use href="#holly"/></svg><h1>Jeu réveillon 2026</h1><svg class="holly" aria-hidden="true"><use href="#holly"/></svg></div><p>Deux équipes de huit, chacune son tour. On choisit une boule, puis un numéro. Le score se compte tout seul, et les boutons + et − servent à le corriger.</p></header>
+<div class="teams" id="teams"></div>
+<p id="state" role="status"></p>
+<div id="tree"></div>
+<div class="foot"><button id="undo" data-a="undo">Annuler le dernier point</button><button id="reset" data-a="reset">Nouvelle partie</button></div>
+</main>
+<style>
+#play{min-height:100vh;padding:16px}
+#play>div{max-width:760px;margin:auto}
+#play h2{font-size:clamp(32px,8vw,48px);margin:22px 0 6px}
+#play .k{background:#22130f;color:#fff;padding:0 18px}
+#nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:12px;margin-top:20px}
+#nums button{aspect-ratio:1;font:400 36px "Yeseva One",Georgia,serif;background:#fff6ea;color:#22130f}
+#nums .d{color:#fff;border:3px solid #fff6ea}#play .w0{background:#a01228}#play .w1{background:#0c5a40}#play .w2{background:#5d5552}
+.key{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.key span{color:#fff;border:2px solid #fff6ea;border-radius:20px;padding:3px 14px;font-weight:600;font-size:15px}
+.card{position:relative;background:#fff6ea;color:#22130f;border-radius:24px;padding:clamp(22px,5vw,44px);margin-top:18px}
+.q{font-size:clamp(25px,6vw,38px);line-height:1.22;margin:8px 0 24px!important}
+.card p{margin:0}
+.a{border-top:2px dashed #22130f55;padding-top:18px;margin-bottom:22px!important;font-size:clamp(22px,5vw,30px);font-weight:800;line-height:1.25}
+.a small{display:block;font-size:17px;font-weight:400;margin-top:8px;line-height:1.45}
+.card button{width:100%;padding:10px 16px;background:#22130f;color:#fff6ea;overflow-wrap:anywhere}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pts button{background:#b3142a;color:#fff;min-height:60px}.pts button:nth-child(2){background:#0c5a40}
+.pts button:nth-child(3){grid-column:1/-1;background:#22130f1f;color:#22130f;min-height:48px}
+</style>
+<section id="play" hidden></section>
+<script>
+{
+const C=[
+["Cinéma","#e2263c","#fff",[
+["Qui a réalisé « Astérix et Obélix : Mission Cléopâtre » ?","Alain Chabat","Il y joue aussi Jules César."],
+["Quelle actrice joue Amélie Poulain ?","Audrey Tautou"],
+["Dans « Le Dîner de cons », comment s'appelle le personnage joué par Jacques Villeret ?","François Pignon","Le nom de famille suffit."],
+["Quel acteur français a reçu l'Oscar du meilleur acteur pour « The Artist » ?","Jean Dujardin","En 2012."],
+["Je suis un vieux monsieur grincheux et ma maison s'envole, accrochée à des milliers de ballons. Dans quel film suis-je ?","« Là-haut »","Un film Pixar de 2009."],
+["Quel réalisateur a tourné « Psychose » et « Les Oiseaux » ?","Alfred Hitchcock"],
+["Dans « Les Bronzés », comment s'appelle le célibataire joué par Michel Blanc, qui espère toujours conclure ?","Jean-Claude Dusse"],
+["Dans « Retour vers le futur », quelle voiture sert de machine à voyager dans le temps ?","La DeLorean"],
+["Dans « Les Aventures de Rabbi Jacob », Louis de Funès tombe dans une cuve. Que contient-elle ?","Du chewing-gum vert"],
+["Quel acteur joue le parrain, Vito Corleone, dans le film de 1972 ?","Marlon Brando"]]],
+["Musique et jeux","#f3a7bd","#3a0b1c",[
+["Qui a composé le « Boléro » ?","Maurice Ravel"],
+["Quelle chanteuse québécoise a gagné l'Eurovision en 1988… pour la Suisse ?","Céline Dion"],
+["Qui chante « Les Lacs du Connemara » ?","Michel Sardou"],
+["J'ai vingt et un atouts, quatre cavaliers et je sais toujours trouver une Excuse. Qui suis-je ?","Le jeu de tarot"],
+["À la belote, quelle est la carte la plus forte à l'atout ?","Le valet"],
+["Qui a composé l'opéra « Carmen » ?","Georges Bizet"],
+["Quel chanteur s'appelait en réalité Jean-Philippe Smet ?","Johnny Hallyday"],
+["Quelle chanteuse a remporté l'Eurovision pour la France en 1977 ?","Marie Myriam","Avec « L'Oiseau et l'Enfant »."],
+["Dans le Cluedo classique, combien y a-t-il de suspects ?","6","Rose, Moutarde, Leblanc, Olive, Pervenche et Violet."],
+["Quel compositeur italien a écrit « Les Quatre Saisons » ?","Antonio Vivaldi"]]],
+["Art et livres","#f6ead2","#33200d",[
+["Qui a écrit « Le Comte de Monte-Cristo » ?","Alexandre Dumas"],
+["Quel poète a écrit « Les Fleurs du mal » ?","Charles Baudelaire"],
+["Qui a peint « La Liberté guidant le peuple » ?","Eugène Delacroix"],
+["Des trains partaient de chez moi, maintenant on vient y voir des Monet et des Van Gogh. Quel musée parisien suis-je ?","Le musée d'Orsay"],
+["Quel commissaire à la pipe a été inventé par Georges Simenon ?","Maigret"],
+["Comment s'appelle le sous-marin du capitaine Nemo ?","Le Nautilus","Dans « Vingt mille lieues sous les mers », de Jules Verne."],
+["Qui a peint le plafond de la chapelle Sixtine ?","Michel-Ange"],
+["Je m'appelle Argan, je vais très bien, mais je suis sûr du contraire. Dans quelle pièce de Molière suis-je ?","« Le Malade imaginaire »"],
+["Quelle sculptrice a été l'élève et la compagne d'Auguste Rodin ?","Camille Claudel"],
+["Quel peintre à moustache a peint des montres molles ?","Salvador Dalí"]]],
+["Sport","#f26a2e","#2b0d00",[
+["Quel footballeur français a reçu trois Ballons d'or de suite dans les années 1980 ?","Michel Platini"],
+["Quel Français a gagné Roland-Garros en 1983 ?","Yannick Noah"],
+["Avant 2024, en quelle année Paris avait-elle accueilli les Jeux olympiques d'été pour la dernière fois ?","1924"],
+["Quel cycliste français, cinq fois vainqueur du Tour de France, surnommait-on « le Blaireau » ?","Bernard Hinault"],
+["Quel pays la France a-t-elle battu en finale de la Coupe du monde de football 2018 ?","La Croatie","4 à 2."],
+["On me fait glisser sur la glace et des joueurs passent le balai devant moi. Dans quel sport suis-je ?","Le curling"],
+["Quel nageur français a gagné quatre médailles d'or individuelles aux Jeux de Paris 2024 ?","Léon Marchand"],
+["De quelle ville part le Vendée Globe ?","Les Sables-d'Olonne"],
+["Quel biathlète français a gagné sept fois de suite le classement général de la Coupe du monde ?","Martin Fourcade"],
+["Combien d'épreuves compte un heptathlon ?","7"]]],
+["Histoire","#7a4fb5","#fff",[
+["Quel roi de France a signé l'édit de Nantes ?","Henri IV","En 1598."],
+["En quelle année a eu lieu la bataille de Marignan ?","1515"],
+["Quel chef gaulois s'est rendu à Jules César après le siège d'Alésia ?","Vercingétorix"],
+["Qui a été le premier président de la République française ?","Louis-Napoléon Bonaparte","Élu en décembre 1848, il devient ensuite Napoléon III."],
+["Sur quelle île Napoléon Ier est-il mort ?","Sainte-Hélène"],
+["En quelle année les Françaises ont-elles obtenu le droit de vote ?","1944","Elles votent pour la première fois en 1945."],
+["Pour quel événement de 1889 la tour Eiffel a-t-elle été construite ?","L'Exposition universelle","Elle marquait aussi le centenaire de la Révolution."],
+["Quelle est la date exacte du débarquement en Normandie ?","Le 6 juin 1944"],
+["Quel duc de Normandie est devenu roi d'Angleterre en 1066 ?","Guillaume le Conquérant"],
+["J'ai dormi plus de trois mille ans dans mon masque d'or, jusqu'à ce qu'un Anglais ouvre ma tombe en 1922. Qui suis-je ?","Toutânkhamon"]]],
+["Géographie","#3aa6d8","#04202e",[
+["Quelle est la capitale du Canada ?","Ottawa"],
+["Combien y a-t-il de régions en France métropolitaine, Corse comprise ?","13"],
+["Je me suis appelée Byzance, puis Constantinople, et j'ai un pied en Europe et l'autre en Asie. Qui suis-je ?","Istanbul"],
+["Quel fleuve traverse Bordeaux ?","La Garonne"],
+["Avec quel pays la France partage-t-elle sa plus longue frontière terrestre ?","Le Brésil","Environ 730 km, grâce à la Guyane."],
+["Quelle est la capitale de la Nouvelle-Zélande ?","Wellington"],
+["Quel volcan entre régulièrement en éruption sur l'île de La Réunion ?","Le piton de la Fournaise"],
+["Quelle est la plus grande île de la Méditerranée ?","La Sicile"],
+["Quel est le pays le plus peuplé du monde ?","L'Inde","Elle est passée devant la Chine en 2023."],
+["Quelle ville est la préfecture du Finistère ?","Quimper","Et non Brest, pourtant plus peuplée."]]],
+["Maths et logique","#f4c93c","#2c2100",[
+["Une bûche et une bougie coûtent 22 euros ensemble. La bûche coûte 20 euros de plus que la bougie. Combien coûte la bougie ?","1 euro","La bûche coûte 21 euros : 21 + 1 = 22."],
+["Un nénuphar double de surface chaque jour. Il couvre tout l'étang en 30 jours. En combien de jours en couvre-t-il la moitié ?","29 jours"],
+["Un berger a 17 moutons. Tous s'enfuient sauf 9. Combien lui en reste-t-il ?","9"],
+["5 lutins fabriquent 5 jouets en 5 minutes. Combien de minutes faut-il à 100 lutins pour fabriquer 100 jouets ?","5 minutes","Chaque lutin met 5 minutes par jouet."],
+["Quelle lettre vient ensuite : U, D, T, Q, C, S… ?","S","Un, deux, trois, quatre, cinq, six… sept."],
+["Combien y a-t-il de minutes dans une journée ?","1 440","24 × 60."],
+["Quel est le plus petit nombre premier à deux chiffres ?","11"],
+["Un père a 36 ans et son fils 6 ans. Dans combien d'années le père aura-t-il exactement trois fois l'âge de son fils ?","9 ans","Ils auront 45 et 15 ans."],
+["Combien font 15 % de 60 ?","9"],
+["Quelle est la somme des angles d'un triangle, en degrés ?","180"]]],
+["Noël","#fff","#a3122a",[
+["Quels sont les trois cadeaux des Rois mages ?","L'or, l'encens et la myrrhe","Un point si l'équipe trouve les trois."],
+["Quel compositeur russe a écrit le ballet « Casse-Noisette » ?","Tchaïkovski"],
+["Quel saint fête-t-on le 6 décembre, surtout dans l'est de la France ?","Saint Nicolas"],
+["Je pousse en boule dans les arbres des autres, et on s'embrasse sous moi. Qui suis-je ?","Le gui"],
+["Qui chantait « Petit Papa Noël » en 1946 ?","Tino Rossi"],
+["Quel auteur danois a écrit « La Petite Fille aux allumettes » ?","Hans Christian Andersen"],
+["Comment les Britanniques appellent-ils le 26 décembre ?","Boxing Day"],
+["Dans quel pays se trouve Rovaniemi, le village officiel du Père Noël ?","La Finlande","En Laponie, tout près du cercle polaire."],
+["Dans quelle région de France la tradition du sapin de Noël est-elle la plus ancienne ?","L'Alsace","Sélestat garde un document de 1521 qui en parle."],
+["Dans quelle région de France sert-on treize desserts à Noël ?","La Provence"]]]
+];
+const GOAL=50,KEY='reveillon2026',$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fresh=()=>({names:['Équipe 1','Équipe 2'],turn:0,done:{},seen:{},adj:[0,0],v:2,hist:[],c:-1,q:-1,show:false});
+let S=fresh(),sure=false;
+const score=t=>Object.values(S.done).filter(v=>v===t).length+S.adj[t];
+const name=t=>S.names[t].trim()||'Équipe '+(t+1);
+function draw(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  const n=Object.keys(S.seen).length,home=S.c<0;
+  $('home').hidden=!home;$('play').hidden=home;
+  if(home){document.body.style.background='';
+    $('teams').innerHTML=[0,1].map(t=>`<div class="team ${S.turn===t?'on':''}"><input id="n${t}" data-n="${t}" maxlength="24" aria-label="Nom de l'équipe ${t+1}" value="${esc(S.names[t])}"><div class="sc"><button data-a="less" data-i="${t}" aria-label="Retirer un point à l'équipe ${t+1}"${score(t)<1?' disabled':''}>−</button><b>${score(t)}</b><button data-a="more" data-i="${t}" aria-label="Ajouter un point à l'équipe ${t+1}">+</button></div><small>${S.turn===t?'À vous de jouer':''}</small></div>`).join('');
+    const d=score(0)-score(1);
+    $('state').textContent=n<GOAL?`${n} question${n>1?'s':''} jouée${n>1?'s':''} sur ${GOAL}`:(d?`${name(d>0?0:1)} gagne la partie !`:'Égalité ! Une dernière question pour départager.')+` (${n} questions jouées)`;
+    $('tree').innerHTML=C.map((c,i)=>{const r=c[3].filter((_,j)=>!((i+'-'+j) in S.seen)).length;return `<button class="b" data-a="cat" data-i="${i}"><i></i><u></u><span style="background-color:${c[1]};color:${c[2]}">${c[0]}</span><small>${r?r+' restante'+(r>1?'s':''):'Terminé'}</small></button>`}).join('');
+    $('undo').disabled=!S.hist.length;$('reset').textContent=sure?'Tout effacer ? Touchez encore':'Nouvelle partie';
+    return;
+  }
+  const c=C[S.c],p=$('play');p.style.color=c[2];document.body.style.background=c[1]==='#fff'?'#bfdde6':c[1];
+  if(S.q<0){
+    p.innerHTML=`<div><button class="k" data-a="home">Retour aux catégories</button><h2>${c[0]}</h2><p style="margin:0">${esc(name(S.turn))}, choisissez un numéro.</p><div id="nums">${c[3].map((_,j)=>{const k=S.c+'-'+j,d=k in S.seen,w=S.done[k];return `<button data-a="num" data-i="${j}" class="${d?'d w'+(w??2):''}" aria-label="Question ${j+1}${d?', déjà jouée':''}">${j+1}</button>`}).join('')}</div><p class="key"><span class="w0">${esc(name(0))}</span><span class="w1">${esc(name(1))}</span><span class="w2">Déjà posée, sans point</span></p></div>`;
+  }else{
+    const q=c[3][S.q],old=(S.c+'-'+S.q) in S.seen&&!S.show;
+    p.innerHTML=`<div><button class="k" data-a="back">Retour aux numéros</button><div class="card"><svg class="holly" aria-hidden="true"><use href="#holly"/></svg><p>${c[0]}, question ${S.q+1}. ${old?'Déjà jouée.':'Pour '+esc(name(S.turn))+'.'}</p><p class="q">${q[0]}</p>${S.show?`<p class="a" role="status">${q[1]}${q[2]?`<small>${q[2]}</small>`:''}</p>${`<p>Qui marque le point ?</p><div class="pts"><button data-a="pt" data-i="0">${esc(name(0))}</button><button data-a="pt" data-i="1">${esc(name(1))}</button><button data-a="pt" data-i="2">Personne</button></div>`}`:'<button data-a="show">Voir la réponse</button>'}</div></div>`;
+  }
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,i=+b.dataset.i;let top=true;
+  if(a==='reset'){if(sure){S={...fresh(),names:S.names};sure=false}else{sure=true;top=false}}else sure=false;
+  if(a==='cat'){S.c=i;S.q=-1}
+  if(a==='home')S.c=-1;
+  if(a==='num'){S.q=i;S.show=false}
+  if(a==='back')S.q=-1;
+  if(a==='show'){S.show=true;S.seen[S.c+'-'+S.q]=1;top=false}
+  if(a==='more'||a==='less'){S.adj[i]+=a==='more'?1:-1;if(score(i)<0)S.adj[i]-=score(i);top=false}
+  if(a==='pt'){const k=S.c+'-'+S.q;S.hist.push([k,S.turn,S.done[k]??-1]);S.done[k]=i;S.turn=1-S.turn;S.c=S.q=-1;S.show=false}
+  if(a==='undo'){const h=S.hist.pop();if(h){if(h[2]>=0)S.done[h[0]]=h[2];else{delete S.done[h[0]];delete S.seen[h[0]]}S.turn=h[1]}top=false}
+  draw();if(top)scrollTo(0,0);
+});
+document.addEventListener('input',e=>{const t=e.target.dataset.n;if(t!==undefined){S.names[t]=e.target.value;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}}});
+const fir=(x,y,k,a,b)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-9 0h18v-34h-18z" fill="#4a2f22"/>`+[[-22,78,92],[-72,64,84],[-118,49,74],[-160,34,64]].map(([t,w,h])=>`<path d="M0 ${t-h}Q${w*.4} ${t-h*.35} ${w} ${t}Q${w*.5} ${t+13} 0 ${t+9}Q${-w*.5} ${t+13} ${-w} ${t}Q${-w*.4} ${t-h*.35} 0 ${t-h}Z" fill="${a}"/><path d="M0 ${t-h}Q${w*.4} ${t-h*.35} ${w} ${t}Q${w*.5} ${t+13} 0 ${t+9}Q${w*.25} ${t-h*.4} 0 ${t-h}Z" fill="${b}"/><path d="M0 ${t-h}Q${w*.4} ${t-h*.35} ${w} ${t}Q${w*.72} ${t-14} ${w*.5} ${t-9}Q${w*.3} ${t-26} ${w*.08} ${t-15}Q${-w*.16} ${t-32} ${-w*.36} ${t-12}Q${-w*.7} ${t-15} ${-w} ${t}Q${-w*.4} ${t-h*.35} 0 ${t-h}Z" fill="#f4fbfa"/>`).join('')+'</g>';
+$('deco').innerHTML=`<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice"><path d="M0 330Q200 250 420 320T820 300T1200 320V520H0Z" fill="#a9cdc9"/>${[60,230,350,470,590,720,850,980,1130].map((x,i)=>fir(x,345-i%3*14,.5+i%2*.12,'#3d7d68','#31695a')).join('')}<path d="M0 400Q300 320 620 390T1200 370V520H0Z" fill="#d3e8e6"/>${[[150,440,.95],[455,425,.8],[755,430,.85],[1060,440,1]].map(([x,y,k])=>fir(x,y,k,'#1d6b4a','#14533a')).join('')}<path d="M0 470Q320 410 640 460T1200 440V520H0Z" fill="#f4fbfa"/>${fir(20,505,1.3,'#17603f','#0f4a30')+fir(1190,505,1.35,'#17603f','#0f4a30')}</svg>`+Array.from({length:32},(_,i)=>{const z=4+i*7%9,d=9+i*5%11;return `<i style="left:${i*37%100}%;--t:${i*23%100}%;width:${z}px;height:${z}px;opacity:${.5+i%5/10};animation-duration:${d}s;animation-delay:${-i*3.7%d}s"></i>`}).join('');
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+const start=d=>{let s=d?.names?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(s?.names)S=s.v===2?{...fresh(),...s}:{...fresh(),names:s.names};draw()};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script></body></html>
